@@ -20,8 +20,8 @@ Use this list only after the repository and live website are reviewed.
 ## Feedback and reflection
 
 - [x] An anonymous classmate reviewed the bike-sharing section on 2026-12-02, and a status improvement was committed as `b7ab6be21c17cca86078739e2bb1c8665f7ff2eb` in the parent portfolio repository.
-- [ ] Ask a classmate to review the Macau-law addition in the live portfolio and repository.
-- [ ] Record any feedback on the Macau-law addition and its improvement commit in `PEER_REVIEW.md`.
+- [x] The project owner confirmed a classmate reviewed the Macau-law project and approved the recorded wording.
+- [x] [PEER_REVIEW.md](PEER_REVIEW.md) records the Macau-law feedback and the related reproducibility improvement commit `611110c`.
 - [ ] Review the reflection and confirm the length in Moodle. The supplied self-check says approximately 100 words, and the repository checklist says approximately 200 words. Both drafts are in `REFLECTION_DRAFT.md`.
 
 ## Submission
