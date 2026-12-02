@@ -1,12 +1,14 @@
-__pycache__/
-.ipynb_checkpoints/
-.venv/
-venv/
-data/*.zip
-data/*.csv
-data/Readme.txt
-data/Bike-Sharing-Dataset/
+# Python environments and cache
+**/__pycache__/
+**/.ipynb_checkpoints/
+**/.venv/
+**/venv/
+*.py[cod]
 
+# Credentials
 .env
 .env.*
 !.env.example
+
+# Downloaded source archives
+**/data/*.zip
