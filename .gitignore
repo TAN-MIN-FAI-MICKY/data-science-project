@@ -6,3 +6,7 @@ data/*.zip
 data/*.csv
 data/Readme.txt
 data/Bike-Sharing-Dataset/
+
+.env
+.env.*
+!.env.example

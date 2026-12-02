@@ -1,6 +1,6 @@
 # Bike Sharing Demand Analysis
 
-This project explores how season, weather conditions, and temperature relate to daily bike-sharing demand in Washington, D.C.
+This project examines how season, weather conditions, and feeling temperature relate to daily bike-sharing demand in Washington, D.C.
 
 ## Research question
 
@@ -8,26 +8,31 @@ How do season, weather conditions, and temperature relate to daily bike-sharing 
 
 ## Dataset and permissions
 
-The analysis uses daily records from the [UCI Bike Sharing Dataset](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset), covering Capital Bikeshare in Washington, D.C. from 2011 through 2012. The analysis file is included at data/day.csv so the notebook can run without a separate download.
+The analysis uses the daily records from the [UCI Bike Sharing Dataset](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset). The data describes Capital Bikeshare in Washington, D.C. from 2011 through 2012.
 
 **Citation:** Fanaee-T, H. (2013). *Bike Sharing Dataset*. UCI Machine Learning Repository. https://doi.org/10.24432/C5W894
 
-The dataset is available under the [Creative Commons Attribution 4.0 International (CC BY 4.0) license](https://creativecommons.org/licenses/by/4.0/). Retain the attribution when reusing it. If data/day.csv is removed, the notebook downloads the UCI archive and extracts the daily data.
+The UCI dataset page identifies the dataset as available under the [Creative Commons Attribution 4.0 International (CC BY 4.0) license](https://creativecommons.org/licenses/by/4.0/). Retain the citation and attribution when reusing it.
+
+The repository includes the daily source file at `data/day.csv` for immediate reproducibility. If it is absent, the notebook downloads the UCI archive and extracts only the daily CSV. See [data/README.md](data/README.md) for the source and download details.
 
 ## Methods and tools
 
 - Python, pandas, NumPy, Matplotlib, and seaborn
-- Checks for missing values, duplicate rows, and non-negative rental counts
-- Monthly aggregation and comparison by weather condition
-- Scatter plot and Pearson correlation for normalized feeling temperature and daily rentals
+- Validate required fields, dates, category codes, and non-negative rental counts
+- Summarize daily rentals by calendar month and weather category
+- Calculate Pearson correlation between normalized feeling temperature (`atemp`) and rentals
+- Run automated tests on small fixture data, independently of the live download
 
-## Key findings
+## Findings
 
-- The highest monthly average was **7,286 rentals per day in September 2012**; the lowest was **1,232 per day in January 2011**.
-- Feeling temperature and daily rentals had a **Pearson correlation of 0.63**, indicating a positive association.
+The notebook computes these findings directly from `data/day.csv` when run from top to bottom:
+
+- The highest monthly average was **7,286 rentals per day in September 2012**; the lowest was **1,232 rentals per day in January 2011**.
+- Normalized feeling temperature and daily rentals had a **Pearson correlation of 0.63**, a positive association in this dataset.
 - Clear or partly cloudy days had the highest average rentals (**4,877 per day**); light rain or snow had the lowest (**1,803 per day**).
 
-These results describe associations in this dataset and do not establish cause and effect.
+These are descriptive results for this dataset. They do not show that temperature or weather caused demand to change.
 
 ## Visualizations
 
@@ -39,6 +44,10 @@ These results describe associations in this dataset and do not establish cause a
 
 ![Feeling temperature and daily bike rentals](figures/temperature_vs_rentals.png)
 
+### Average rentals by weather
+
+![Average daily bike rentals by weather condition](figures/weather_rentals.png)
+
 ## Project files
 
 ```text
@@ -48,43 +57,45 @@ These results describe associations in this dataset and do not establish cause a
 │   └── README.md
 ├── figures/
 │   ├── monthly_rentals.png
-│   └── temperature_vs_rentals.png
+│   ├── temperature_vs_rentals.png
+│   └── weather_rentals.png
 ├── notebooks/
 │   └── bike_sharing_analysis.ipynb
+├── src/
+│   └── analysis.py
+├── tests/
+│   ├── fixtures/
+│   │   └── sample_day.csv
+│   └── test_analysis.py
 ├── .gitignore
 ├── README.md
 └── requirements.txt
 ```
 
-## How to reproduce the analysis
+## Reproduce the analysis
 
-1. Clone this repository and open a terminal in its root directory.
-2. Create and activate a virtual environment.
-3. Install the pinned dependencies:
-
-   ```bash
-   python -m pip install -r requirements.txt
-   ```
-
-4. Start Jupyter from the repository root and open the notebook:
-
-   ```bash
-   jupyter notebook notebooks/bike_sharing_analysis.ipynb
-   ```
-
-5. Run all cells from top to bottom. The notebook reads data/day.csv and saves figures into figures/.
-
-On Windows PowerShell, create and activate the environment with:
+Python 3.11 is used for the pinned dependencies. From the repository root, create an environment, install packages, and run the tests:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m ipykernel install --sys-prefix --name bike-sharing-py311 --display-name "Python 3.11 (Bike Sharing)"
+python -m pytest tests/ -q
 ```
+
+To run the analysis, start Jupyter from the repository root, open the notebook, and choose **Run All**:
+
+```powershell
+python -m jupyter notebook notebooks/bike_sharing_analysis.ipynb
+```
+
+The notebook uses the included `data/day.csv`. If that file is missing, it downloads the UCI archive. In Jupyter, select the **Python 3.11 (Bike Sharing)** kernel registered above, then choose **Run All**. The notebook saves the three figures into `figures/`. The tests use a small local fixture and do not contact UCI.
 
 ## Limitation
 
-This is an observational analysis of one bike-sharing system over a two-year period. Temperature, season, weather, calendar effects, and other factors can vary together, so the observed relationships do not prove causation and may not generalize to other cities or time periods.
+This is an observational analysis of one bike-sharing system over two years. Temperature, season, weather, calendar effects, and other factors can change together. The reported associations do not establish causation and may not generalize to other cities or time periods.
 
-## Privacy and data safety
+## Privacy and responsible sharing
 
-This repository contains no passwords, API keys, personal data, or restricted datasets.
+The analysis uses a public, attributed dataset and does not require API keys. Before publishing, review the repository contents and Git history for credentials, personal data, or restricted material.
