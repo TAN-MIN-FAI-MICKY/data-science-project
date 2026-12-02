@@ -2,7 +2,7 @@
 
 This folder is the Macau-law project in the [Data Science Project repository](https://github.com/TAN-MIN-FAI-MICKY/data-science-project). It contains a local prototype that retrieves registered Macau legal sources and returns source-grounded results, plus a reproducible analysis of aggregate corpus-manifest metadata.
 
-The English portfolio showcase is in the [Data Science Portfolio repository](https://github.com/TAN-MIN-FAI-MICKY/data-science-portfolio). The portfolio page can link to this folder after the course changes are approved and pushed.
+The English showcase is published on the [Data Science Portfolio website](https://tan-min-fai-micky.github.io/data-science-portfolio/#additional-project-macau-law--gazette-rag).
 
 ## Research question
 
@@ -32,14 +32,17 @@ Permission to redistribute the full text of every registered source has not been
 
 `analysis/portfolio_metrics.py` selects only the public aggregate fields from a local manifest, validates that retrieval-eligible and metadata-only counts sum to the snapshot total, and renders the two PNG charts. It does not parse legal text or compute a legal-answer accuracy score.
 
-The charts and checked-in summary can be recreated from the public candidate:
+The GitHub repository contains multiple projects. From the root of your cloned `data-science-project` repository, enter this project folder and run the public analysis:
 
 ```powershell
+Set-Location projects/macau-law-rag
 python -m pip install -r requirements.txt
 python -m analysis.portfolio_metrics --summary data/portfolio_summary.json --output-dir assets/visualizations
 python -m pytest -q
 python -m ruff check src scripts analysis tests
 ```
+
+The analysis reads the checked-in `data/portfolio_summary.json` and regenerates both figures. Python dependencies may need an internet connection to install. Chart generation uses only the supplied summary and requires no legal-text download, API key or semantic model.
 
 To refresh the summary from a locally available manifest, run:
 
