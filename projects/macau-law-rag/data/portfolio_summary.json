@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "corpus_version": "sha256-d108e2d42e314aed",
+  "manifest_generated_at": "2026-11-22T11:13:18.342886+00:00",
+  "source_snapshot_count": 792,
+  "retrieval_eligible_document_count": 681,
+  "metadata_only_document_count": 111,
+  "article_version_record_count": 200,
+  "article_chain_count": 186
+}

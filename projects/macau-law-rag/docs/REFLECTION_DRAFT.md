@@ -1,0 +1,5 @@
+# Reflection Draft
+
+**Owner review required before submission.** This approximately 100-word English draft describes the project work. Adjust it to match the work actually completed and your own voice. It does not claim peer review, public deployment, or formal legal-answer accuracy.
+
+> This project demonstrates how I combine Python development, source tracking, automated tests, and data visualization in an AI application. I built a local Macau-law retrieval prototype and created a reproducible analysis of its registered corpus metadata. The analysis distinguishes retrieval-eligible snapshots from metadata-only records and summarizes the article-version evidence stored in the project. I also documented data scope and responsible-sharing limits because official source links do not by themselves confirm permission to redistribute full legal texts. The prototype remains in progress, and the draft formal question set has not produced an accuracy score. My next improvement is to complete a reviewed evaluation and validate the workflow in a clean public environment.

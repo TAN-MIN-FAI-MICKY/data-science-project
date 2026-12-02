@@ -1,0 +1,33 @@
+{
+  "project_id": "law-gazette",
+  "title": "Macau Law & Gazette RAG",
+  "languages": [
+    "zh-hant"
+  ],
+  "document_types": [
+    "law"
+  ],
+  "source_corpus": "data/processed/corpus.jsonl",
+  "corpus_manifest": "data/processed/manifest.json",
+  "corpus_metadata_source": "data/processed/manifest.json",
+  "source_registry": "data/sources/law_rag_registry.json",
+  "starter_count": 2,
+  "shared_code_policy": "Local copy under this directory; no import from parent project.",
+  "delivery_status": "in_progress",
+  "not_production_ready": true,
+  "primary_interface": "local Codex via stdio MCP",
+  "strict_evidence_mode": true,
+  "manual_refresh": true,
+  "llm_role": "grounded answer composition only",
+  "mcp_server": "scripts/mcp_server.py",
+  "mcp_registration": "scripts/register_codex.ps1",
+  "deferred_languages": [
+    "zh-hans",
+    "en"
+  ],
+  "phase1_language_policy": "Traditional Chinese only",
+  "gold_file": "data/eval/gold.v2.candidate-60.jsonl",
+  "gold_count": 60,
+  "gold_review_status": "draft",
+  "completeness_note": "Use corpus_metadata_source for official snapshot and retrieval counts. Coverage is partial; legal status requires explicit official evidence and historical version chains remain incomplete."
+}
