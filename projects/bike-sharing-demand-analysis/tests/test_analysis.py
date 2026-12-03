@@ -23,16 +23,27 @@ def test_prepare_daily_data_creates_date_and_readable_categories(daily_data):
     assert pd.api.types.is_datetime64_any_dtype(daily_data["date"])
     assert daily_data["total_rentals"].tolist() == [30, 50, 70, 90]
     assert daily_data["season_name"].tolist() == [
+        "Winter",
+        "Winter",
         "Spring",
         "Spring",
-        "Summer",
-        "Summer",
     ]
     assert daily_data["weather_name"].tolist() == [
         "Clear / partly cloudy",
         "Light rain / snow",
         "Mist / cloudy",
         "Clear / partly cloudy",
+    ]
+
+
+def test_prepare_daily_data_uses_uci_season_codes():
+    source = pd.read_csv(FIXTURE_PATH).assign(season=[1, 2, 3, 4])
+
+    assert prepare_daily_data(source)["season_name"].tolist() == [
+        "Winter",
+        "Spring",
+        "Summer",
+        "Fall",
     ]
 
 

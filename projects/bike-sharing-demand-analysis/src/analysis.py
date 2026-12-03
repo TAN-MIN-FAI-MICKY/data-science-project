@@ -3,7 +3,7 @@
 import pandas as pd
 
 
-SEASON_LABELS = {1: "Spring", 2: "Summer", 3: "Fall", 4: "Winter"}
+SEASON_LABELS = {1: "Winter", 2: "Spring", 3: "Summer", 4: "Fall"}
 WEATHER_LABELS = {
     1: "Clear / partly cloudy",
     2: "Mist / cloudy",
